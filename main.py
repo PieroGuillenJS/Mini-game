@@ -13,6 +13,14 @@ ejecutando = True
 jugador1_y = 250
 jugador2_y = 250
 
+#ahora que tenemos los jugadores y su logica, vamos con la pelota :D
+
+pelota_x = 400
+pelota_y = 300
+radio_pelota = 10
+pelota_velocidad_y = 4
+pelota_velocidad_x = 4
+
 while ejecutando:
     for evento in pygame.event.get(): #recibe los eventos de la ventana
         if evento.type == pygame.QUIT:
@@ -77,6 +85,25 @@ while ejecutando:
     #ahora que ya tenemos la logica de las teclas, ahora si vamos a re dibujar los jugadores con los nuevos parametros de posicion para que puedan subir y bajar con sus respectivas teclas
     pygame.draw.rect(ventana, (255, 255, 255), (60, jugador1_y, 15, 100), 0)
     pygame.draw.rect(ventana, (255, 255, 255), (725, jugador2_y, 15, 100), 0)
+
+    #ya que terminamos con los jugadores, vamos con la pelota y su movimiento
+
+    #primero vamos con el eje y
+
+    pelota_y += pelota_velocidad_y #agregamos la velocidad para que la pelota se mueva para abajo y arriba
+
+    if pelota_y <= 50 or pelota_y >= 550:
+        pelota_velocidad_y *= -1 #en caso que llegue la pelota a un borde, la pelota invierte su velocidad, por ende tambien invierte su direccion
+
+    #ahora vamos con el eje x
+
+    pelota_x += pelota_velocidad_x
+    if pelota_x <= 50 or pelota_x >= 750:
+        pelota_velocidad_x *= -1
+
+    pygame.draw.circle(ventana, (255, 255, 255), (pelota_x, pelota_y), radio_pelota, 0)
+    # para circle, los parametros son ("superficie", ("tupla de 3 elementos de color"), ("tupla de 2 elementos de posicion"), "radio", "grosor") donde el grosor es opcional, si no se pone, se rellena el circulo, 
+    # si se pone un valor mayor a 0, se dibuja solo el contorno del circulo
 
     pygame.display.flip() #actualiza la ventana
     reloj.tick(60) #controla la velocidad de la pantalla a 60 fps
