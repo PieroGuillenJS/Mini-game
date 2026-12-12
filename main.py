@@ -8,6 +8,11 @@ pygame.display.set_caption("Ping Pong") #título de la ventana
 reloj = pygame.time.Clock() #reloj para controlar la velocidad de la pantalla
 ejecutando = True
 
+#ahora vamos con los jugadores, que son dos rectángulos que se mueven con las teclas W y S para el jugador 1 y las teclas UP y DOWN para el jugador 2
+
+jugador1_y = 250
+jugador2_y = 250
+
 while ejecutando:
     for evento in pygame.event.get(): #recibe los eventos de la ventana
         if evento.type == pygame.QUIT:
@@ -35,10 +40,43 @@ while ejecutando:
 
 #hasta aqui es la cancha, ahora vamos con los jugadores, que son dos rectángulos que se mueven con las teclas W y S para el jugador 1 y las teclas UP y DOWN para el jugador 2
 
-    pygame.draw.rect(ventana, (255, 255, 255), (60, 250, 15, 100), 0)
-    pygame.draw.rect(ventana, (255, 255, 255), (725, 250, 15, 100), 0)
+    #pygame.draw.rect(ventana, (255, 255, 255), (60, 250, 15, 100), 0)
+    #pygame.draw.rect(ventana, (255, 255, 255), (725, 250, 15, 100), 0)
+    
+    #ya que tenemos los jugadores dibujados, ahora vamos a hacer que se muevan con las teclas W y S para el jugador 1 y las teclas UP y DOWN para el jugador 2, por ende, vamos a cambiar uno de los antiguos parametros, para ser mas especificos
+    #el parametro de la posicion y, es decir el segundo parametror de 4 de la tupla, que es la posicion en el eje y del rectangulo, para que el jugador suba y baje con las teclas repectivas
+    #la razon de que sea una variable es para que podamos cambiar constantemente el valor sin la nececidad de re ingresarlo con numeros de manera constante, para ello, ahora vamos a crear la logica de las teclas
 
-    pygame.draw.rect(ventana, (255, 255, 100), (0, 0, 10, 10), 1)
+    teclas = pygame.key.get_pressed() #pygame.key.get_pressed() es basicamente una funcion que esta atenta a lo que apretemos en el teclado para guardarlo de manera temporal en la variable teclas, si lo mantenemos presionado, la
+                                    #variable teclas va a seguir guardando el valor de la tecla que estamos presionando, y si la soltamos, la variable teclas va a dejar de 
+                                    # guardar el valor de la tecla que estabamos presionando, es decir, que si mantenemos presionada una tecla, la variable teclas va a seguir guardando el valor de esa tecla hasta que la soltemos
+                                    # esto puede guardar mas de un valor al mismo tiempo, es decir, teclas es un array que modifica sus valores y dimensiones de manera constante 
+
+    if teclas[pygame.K_w]:
+        jugador1_y -= 5
+
+    if teclas[pygame.K_s]:
+        jugador1_y += 5
+
+
+    if teclas[pygame.K_UP]:
+        jugador2_y -= 5
+
+    if teclas[pygame.K_DOWN]:
+        jugador2_y += 5
+
+    # ahora, definimos los limites de movimiento de los jugadores, para que no salgan de la cancha, este limite es en realidad sensillo de calcular, ya que solamente debemos de copiar el limite de la cancha, que es de 
+    # 40 a 460, y ponerlo en una funcion que se llama max y min, que nos va a permitir limitar el movimiento de los jugadores, para que no salgan de la cancha
+    jugador1_y = max(40, min(jugador1_y, 460))
+    jugador2_y = max(40, min(jugador2_y, 460))
+    # debido a la peculiar manera de pygame de trabajar con las coordenadas, el limite superior es 40 y el inferior es de 460, para escibir los limites es con la siguiente notacion:
+    # max ("valor maximo osea el techo", min ("valor", "valor")) donde min es la zona mas baja que puede alcanzar el recangulo, por que no poner enves de 460 ponemos 560 que es el limite inferior del rectangulo?
+    # la razon de esto se debe a la dimencion del rectangulo de los jugadores, ya que su altura es 100, hay que sumar 100 al limite inferior que puede alcanzar el jugador, si pusieramos 560, el jugador se saldria de la cancha, 
+    # por eso ponemos 460
+
+    #ahora que ya tenemos la logica de las teclas, ahora si vamos a re dibujar los jugadores con los nuevos parametros de posicion para que puedan subir y bajar con sus respectivas teclas
+    pygame.draw.rect(ventana, (255, 255, 255), (60, jugador1_y, 15, 100), 0)
+    pygame.draw.rect(ventana, (255, 255, 255), (725, jugador2_y, 15, 100), 0)
 
     pygame.display.flip() #actualiza la ventana
     reloj.tick(60) #controla la velocidad de la pantalla a 60 fps
